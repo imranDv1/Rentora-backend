@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rentora-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  }
+  // Secrets (set with `wrangler secret put <NAME>` in production):
+  // BETTER_AUTH_SECRET, BETTER_AUTH_URL, DATABASE_URL, RESEND_API_KEY,
+  // EMAIL_FROM, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, FRONTEND_URL,
+  // UPLOADTHING_TOKEN, ADMIN_EMAILS
+  //
+  // Local dev: put the same values in `.env` (loaded by `bun run dev`) or
+  // `.dev.vars`.
+}

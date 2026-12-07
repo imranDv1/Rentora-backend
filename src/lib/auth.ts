@@ -174,7 +174,9 @@ export function createAuth(bindings: AuthBindings) {
 
   return betterAuth({
     appName: "Rentora",
-    baseURL: normalizeOrigin(bindings.BETTER_AUTH_URL),
+    // When using Next.js rewrites/proxy, baseURL must be the public frontend
+    // origin so OAuth callbacks and cookies use the same domain the browser sees.
+    baseURL: normalizeOrigin(bindings.BETTER_AUTH_URL) ?? frontendUrl,
     secret: bindings.BETTER_AUTH_SECRET,
     trustedOrigins,
     database: drizzleAdapter(database, {
